@@ -116,4 +116,49 @@ public class AdjacencyMatrix {
 
         return listToPrint.toString();
     }
+
+    public String DijkstraAlgorithm(String startVertex) {
+        if (!existingVertices.contains(startVertex)) {
+            System.out.println("Starting vertex doesn't exist");
+            return null;
+        }
+
+        HashMap<String, DijkstraAlgorithmHelper> list = new HashMap<>();
+        for (String v : vertices) {
+            list.put(v, new DijkstraAlgorithmHelper(null, Double.POSITIVE_INFINITY));
+        }
+        PriorityQueue<DijkstraAlgorithmHelper> minQueue = new PriorityQueue<>();
+
+        list.get(startVertex).setWeight(0);
+        minQueue.add(list.get(startVertex));
+
+
+        double[] distance = new double[existingVertices.size()];
+        String[] previous = new String[existingVertices.size()];
+        Arrays.fill(distance, Double.POSITIVE_INFINITY);
+        Arrays.fill(previous, null);
+
+        int startingIndex = vertices.indexOf(startVertex);
+
+        PriorityQueue<Integer> minQueue = new PriorityQueue<>();
+
+
+
+        while (!minQueue.isEmpty()) {
+
+            DijkstraAlgorithmHelper current = minQueue.poll();
+            for (int i = 0; i < numberOfVertices; i++) {
+                String neighbor = vertices.get(i);
+                if (adjacencyMatrix[current][i] != noEdge)
+
+            }
+        }
+        }
+
+
+
+
+
+        return null;
+    }
 }

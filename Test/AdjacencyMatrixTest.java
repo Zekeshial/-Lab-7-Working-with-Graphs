@@ -262,4 +262,27 @@ class AdjacencyMatrixTest {
 
 
     }
+
+
+    @Test
+    void dijkstraAlgorithm() {
+
+        try {
+            ReadFile fileRes = new ReadFile("Data.txt");
+            Set<String> explored = new HashSet<>();
+            for (String line : fileRes.getLines()) {
+                String[] words = line.split("\\s+");
+                explored.add(words[0]);
+                explored.add(words[1]);
+            }
+            AdjacencyMatrix am = new AdjacencyMatrix(explored.size());
+            fileRes.addVertexToAdjacencyMatrixFromTxt("Data.txt", am);
+
+            am.DijkstraAlgorithm("B");
+
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            System.out.println(Arrays.toString(e.getStackTrace()));
+        }
+    }
 }
