@@ -34,6 +34,7 @@ public class Main {
 
         String userInput = scanner.nextLine().toLowerCase();
 
+        //getting the size of the data set to allow myself to create an adjacency matrix.
         int sizeOfDataSet = 0;
         try {
             ReadFile fileRes = new ReadFile(userInput);
@@ -49,9 +50,11 @@ public class Main {
             System.out.println(Arrays.toString(e.getStackTrace()));
         }
 
+        //initializing the data structures
         AdjacencyList al = new AdjacencyList();
         AdjacencyMatrix am = new AdjacencyMatrix(sizeOfDataSet);
 
+        //Adding the information from the txt document into the data structures.
         try {
             ReadFile fileRes = new ReadFile(userInput);
             fileRes.addVertexToAdjacencyListFromTxt(userInput, al);
@@ -61,18 +64,19 @@ public class Main {
             System.out.println(Arrays.toString(e.getStackTrace()));
         }
 
+        //printing out the representation of the adjacency list
         System.out.println();
         System.out.println("This is what the Adjacency list looks like: ");
         al.printAdjacencyList();
-
         System.out.println();
 
+        //printing out the representation of the adjacency matrix
         System.out.println("This is what the Adjacency Matrix looks like: ");
         am.printAdjacencyMatrix();
-
         System.out.println();
-        System.out.println("What point in the data do you wish to start the depth first search (please enter a letter): ");
 
+        //getting the point the user wishes to search over on these data structures and then printing out the breadth first search over the datastructures.
+        System.out.println("What point in the data do you wish to start the depth first search (please enter a letter): ");
         String userInput2 = scanner.nextLine().toUpperCase();
 
         System.out.println("Adjacency list result: ");
@@ -82,6 +86,7 @@ public class Main {
         System.out.println(am.BFS(userInput2));
 
 
+        //Asking the user for the starting vertex for Dijkstra Algorithm and then printing out the representation of that information.
         System.out.println("What point in the data do you wish to select for the Dijkstra Algorithm (please enter a letter): ");
         String userInput3 = scanner.nextLine().toUpperCase();
 

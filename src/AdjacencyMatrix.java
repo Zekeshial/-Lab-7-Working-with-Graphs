@@ -120,6 +120,12 @@ public class AdjacencyMatrix {
         return listToPrint.toString();
     }
 
+    /**
+     * Returns a hashmap of Dijkstra Algorithm with the key being the vertex of the dataset and the value being a DijkstraAlgorithmHelper which simply stores the inforamtion of a vertex with its distance and previous vertex with respect to
+     * a starting vertex you have chosen.
+     * @param startVertex the starting vertex you wish to use for the Algorithm.
+     * @return the Hashmap with all of the values associated with each vertex.
+     */
     public HashMap<String, DijkstraAlgorithmHelper> DijkstraAlgorithm(String startVertex) {
         if (!existingVertices.contains(startVertex)) {
             System.out.println("Starting vertex doesn't exist");
@@ -154,6 +160,12 @@ public class AdjacencyMatrix {
         return list;
     }
 
+    /**
+     * Gives you a string you can use to print out the inforamtion that a Dijkstra Algorithm Hashmap may have.
+     * @param list the Hashmap you wish to print out
+     * @param startVertex the starting vertex associated with the hashmap created.
+     * @return the string or information that exists in the hashmap.
+     */
     public String DijkstraAlgorithmPrintOut(HashMap<String, DijkstraAlgorithmHelper> list, String startVertex) {
 
 
