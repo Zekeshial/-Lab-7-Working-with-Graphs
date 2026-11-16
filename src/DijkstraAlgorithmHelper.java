@@ -1,23 +1,33 @@
 import java.util.Objects;
 
-public class DijkstraAlgorithmHelper {
+public class DijkstraAlgorithmHelper implements Comparable<DijkstraAlgorithmHelper>{
 
+    private String vertex;
     private String previous;
-    private double weight;
+    private double distance;
 
 
 
-    public DijkstraAlgorithmHelper(String previous, double weight) {
+    public DijkstraAlgorithmHelper(String vertex, String previous, double distance) {
+        this.vertex = vertex;
         this.previous = previous;
-        this.weight = weight;
+        this.distance = distance;
     }
 
-    public double getWeight() {
-        return weight;
+    public String getVertex() {
+        return vertex;
     }
 
-    public void setWeight(double weight) {
-        this.weight = weight;
+    public void setVertex(String vertex) {
+        this.vertex = vertex;
+    }
+
+    public double getDistance() {
+        return distance;
+    }
+
+    public void setDistance(double distance) {
+        this.distance = distance;
     }
 
     public String getPrevious() {
@@ -40,15 +50,17 @@ public class DijkstraAlgorithmHelper {
         DijkstraAlgorithmHelper other = (DijkstraAlgorithmHelper) obj;
 
         // 4. Compare relevant fields
-        return weight == other.weight &&
-                Objects.equals(previous, other.previous);
+        return distance == other.distance;
     }
 
     @Override
     public int hashCode() {
         // Use Objects.hash to safely compute hash values based on the same fields used in equals()
-        return Objects.hash(weight, previous);
+        return Objects.hash(distance);
     }
 
-
+    @Override
+    public int compareTo(DijkstraAlgorithmHelper o) {
+        return Double.compare(this.distance, o.getDistance());
+    }
 }

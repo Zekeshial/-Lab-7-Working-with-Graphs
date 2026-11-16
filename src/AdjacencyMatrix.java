@@ -1,3 +1,6 @@
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.text.DecimalFormat;
 import java.util.*;
 
 public class AdjacencyMatrix {
@@ -117,7 +120,7 @@ public class AdjacencyMatrix {
         return listToPrint.toString();
     }
 
-    public String DijkstraAlgorithm(String startVertex) {
+    public HashMap<String, DijkstraAlgorithmHelper> DijkstraAlgorithm(String startVertex) {
         if (!existingVertices.contains(startVertex)) {
             System.out.println("Starting vertex doesn't exist");
             return null;
@@ -125,40 +128,60 @@ public class AdjacencyMatrix {
 
         HashMap<String, DijkstraAlgorithmHelper> list = new HashMap<>();
         for (String v : vertices) {
-            list.put(v, new DijkstraAlgorithmHelper(null, Double.POSITIVE_INFINITY));
+            list.put(v, new DijkstraAlgorithmHelper(v, null, Double.POSITIVE_INFINITY));
         }
         PriorityQueue<DijkstraAlgorithmHelper> minQueue = new PriorityQueue<>();
 
-        list.get(startVertex).setWeight(0);
+        list.get(startVertex).setDistance(0);
         minQueue.add(list.get(startVertex));
-
-
-        double[] distance = new double[existingVertices.size()];
-        String[] previous = new String[existingVertices.size()];
-        Arrays.fill(distance, Double.POSITIVE_INFINITY);
-        Arrays.fill(previous, null);
-
-        int startingIndex = vertices.indexOf(startVertex);
-
-        PriorityQueue<Integer> minQueue = new PriorityQueue<>();
-
-
-
         while (!minQueue.isEmpty()) {
-
             DijkstraAlgorithmHelper current = minQueue.poll();
             for (int i = 0; i < numberOfVertices; i++) {
                 String neighbor = vertices.get(i);
-                if (adjacencyMatrix[current][i] != noEdge)
+                if (adjacencyMatrix[vertices.indexOf(list.get(current.getVertex()).getVertex())][i] != noEdge) {
+                    double alt = adjacencyMatrix[vertices.indexOf(list.get(current.getVertex()).getVertex())][i] + current.getDistance();
+                    alt = BigDecimal.valueOf(alt).setScale(4, RoundingMode.HALF_UP).stripTrailingZeros().doubleValue();
+                    if ( alt < list.get(neighbor).getDistance()) {
+                        list.get(neighbor).setDistance(alt);
+                        list.get(neighbor).setPrevious(current.getVertex());
+                        minQueue.add(list.get(neighbor));
+                    }
+                }
 
             }
         }
-        }
 
-
-
-
-
-        return null;
+        return list;
     }
+
+    public String DijkstraAlgorithmPrintOut(HashMap<String, DijkstraAlgorithmHelper> list, String startVertex) {
+
+
+        DecimalFormat df = new DecimalFormat("#.####");
+        StringBuilder infoToPrint = new StringBuilder("List of nodes: " + vertices.toString());
+        infoToPrint.append("\nStarting Node: ").append(startVertex).append("\n");
+
+        for (String v : vertices) {
+            String distance = df.format(list.get(v).getDistance());
+            while (v != startVertex) {
+                if (Objects.equals(v, startVertex)) {
+                    infoToPrint.append(v);
+                } else {
+                    infoToPrint.append(v).append(" <- ");
+                }
+                if (list.get(v).getPrevious() != null) {
+                    v = list.get(v).getPrevious();
+                } else {
+                    break;
+                }
+
+            }
+            infoToPrint.append(" distance: ").append(distance);
+            infoToPrint.append("\n");
+
+        }
+        return infoToPrint.toString();
+    }
+
+
 }

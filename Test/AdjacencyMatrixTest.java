@@ -1,6 +1,7 @@
 import org.junit.jupiter.api.Test;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -264,6 +265,7 @@ class AdjacencyMatrixTest {
     }
 
 
+    //asserting that a point in the data is equal to the total distance it will take to get to that point
     @Test
     void dijkstraAlgorithm() {
 
@@ -277,12 +279,79 @@ class AdjacencyMatrixTest {
             }
             AdjacencyMatrix am = new AdjacencyMatrix(explored.size());
             fileRes.addVertexToAdjacencyMatrixFromTxt("Data.txt", am);
-
-            am.DijkstraAlgorithm("B");
+            HashMap<String, DijkstraAlgorithmHelper> data = am.DijkstraAlgorithm("B");
+            double actual = data.get("J").getDistance();
+            double expected = 16.3;
+            assertEquals(expected, actual);
 
         } catch (Exception e) {
             System.out.println(e.getMessage());
             System.out.println(Arrays.toString(e.getStackTrace()));
         }
     }
+
+    //asserting the previous of a node is correct.
+    @Test
+    void dijkstraAlgorithmTest2() {
+
+        try {
+            ReadFile fileRes = new ReadFile("Data.txt");
+            Set<String> explored = new HashSet<>();
+            for (String line : fileRes.getLines()) {
+                String[] words = line.split("\\s+");
+                explored.add(words[0]);
+                explored.add(words[1]);
+            }
+            AdjacencyMatrix am = new AdjacencyMatrix(explored.size());
+            fileRes.addVertexToAdjacencyMatrixFromTxt("Data.txt", am);
+            HashMap<String, DijkstraAlgorithmHelper> data = am.DijkstraAlgorithm("B");
+            String actual = data.get("J").getPrevious();
+            String expected = "G";
+            assertEquals(expected, actual);
+
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            System.out.println(Arrays.toString(e.getStackTrace()));
+        }
+    }
+
+    //Testing if the printout pints the correct information.
+    @Test
+    void dijkstraAlgorithmPrintOut() {
+
+        try {
+            ReadFile fileRes = new ReadFile("Data.txt");
+            Set<String> explored = new HashSet<>();
+            for (String line : fileRes.getLines()) {
+                String[] words = line.split("\\s+");
+                explored.add(words[0]);
+                explored.add(words[1]);
+            }
+            AdjacencyMatrix am = new AdjacencyMatrix(explored.size());
+            fileRes.addVertexToAdjacencyMatrixFromTxt("Data.txt", am);
+            HashMap<String, DijkstraAlgorithmHelper> dataStartingAtB = am.DijkstraAlgorithm("F");
+            String actual = am.DijkstraAlgorithmPrintOut(dataStartingAtB, "F");
+            System.out.println(actual);
+            String expected = "List of nodes: [A, B, C, D, E, F, G, H, I, J]\n" +
+                    "Starting Node: F\n" +
+                    "A <- D <- F distance: 10.5\n" +
+                    "B <- A <- D <- F distance: 12.5\n" +
+                    "C <- E <- H <- F distance: 13.1\n" +
+                    "D <- F distance: 5\n" +
+                    "E <- H <- F distance: 10.1\n" +
+                    "F distance: 0\n" +
+                    "G <- J <- H <- F distance: 12.7\n" +
+                    "H <- F distance: 4.4\n" +
+                    "I <- F distance: 5\n" +
+                    "J <- H <- F distance: 8.4\n";
+
+            assertEquals(expected, actual);
+
+
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            System.out.println(Arrays.toString(e.getStackTrace()));
+        }
+    }
+
 }
