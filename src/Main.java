@@ -1,8 +1,5 @@
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Scanner;
-import java.util.Set;
+import java.util.*;
 
 public class Main {
     public static void main() {
@@ -11,6 +8,8 @@ public class Main {
         System.out.println("Welcome to the Adjacency List and Matrix operator program!\n");
         System.out.println("In this program you will be prompted to give a text document and the program will create that text document into a adjacency list and adjacency matrix.\n" +
                 "It will display both of the data structures and how they are organized and then it will run a depth first search over that data structure from a point you select.\n" +
+                "It will then ask you to select another. This new point will be the starting point for the program to run Dijkstra Algorithm over the data set.\n" +
+                "It will then display the results of Dijkstra Algorithm for you as well.\n" +
                 "The txt document has to be in the format of (Vertex as a letter + Vertex its connected to + weight of that connection)\n" +
                 "An example is shown: A B 2\n" +
                 "'A' represents the vertex 'B' the connecting vertex and '2' the weight.\n" +
@@ -81,6 +80,13 @@ public class Main {
 
         System.out.println("Adjacency matrix result: ");
         System.out.println(am.BFS(userInput2));
+
+
+        System.out.println("What point in the data do you wish to select for the Dijkstra Algorithm (please enter a letter): ");
+        String userInput3 = scanner.nextLine().toUpperCase();
+
+        System.out.println("Result of Dijkstra Algorithm: ");
+        System.out.println(am.DijkstraAlgorithmPrintOut(am.DijkstraAlgorithm(userInput3), userInput3));
 
 
         System.out.println("Thank you for using the Adjacency List and Matrix operator program.");
