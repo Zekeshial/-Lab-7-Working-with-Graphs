@@ -152,6 +152,43 @@ public class AdjacencyList {
     }
 
 
+    /**
+     * Does a depth first search over a AdjacenyList
+     * @param startVertex the starting vertex
+     * @return a list of the vertexes in order
+     */
+    public String DFS(String startVertex) {
+        if (!map.containsKey(startVertex)) {
+            System.out.println("The starting vertex was not found in the graph");
+            return null;
+        }
+
+
+        Stack<String> open = new Stack<>();
+        Set<String> explored = new HashSet<>();
+        ArrayList<String> listToPrint = new ArrayList<>();
+
+        open.add(startVertex);
+
+
+        while(!open.isEmpty()) {
+            String v = open.peek();
+            open.pop();
+            if (!explored.contains(v)) {
+                explored.add(v);
+                listToPrint.add(v);
+                for(Edge vertex : map.get(v)) {
+                    String vertex2 = vertex.getVertex();
+                    if (!explored.contains(vertex2)) {
+                        open.add(vertex2);
+                    }
+                }
+            }
+        }
+        return listToPrint.toString();
+    }
+
+
 
 
 

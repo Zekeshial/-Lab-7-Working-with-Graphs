@@ -1,0 +1,9 @@
+A B 5
+A F 2
+A E 3
+B D 8
+B E 8
+B G 3
+C G 7
+C F 2
+D E 4

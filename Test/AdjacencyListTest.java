@@ -339,4 +339,22 @@ class AdjacencyListTest {
 
         assertEquals(expected, actual);
     }
+
+    //Testing of depth first search gives the correct output.
+    @Test
+    void DFS() {
+        AdjacencyList AL = new AdjacencyList();
+        try {
+            ReadFile fileRes = new ReadFile("test.txt");
+            fileRes.addVertexToAdjacencyListFromTxt("test.txt", AL);
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+            System.out.println(Arrays.toString(e.getStackTrace()));
+        }
+
+        String actual = AL.DFS("E");
+        String expected = "[E, D, B, G, C, F, A]";
+
+        assertEquals(expected, actual);
+    }
 }
